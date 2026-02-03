@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TimeFence – Visual Demo</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #e6f0ff, #f9fbff);
+        font-family: "Segoe UI", Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .phone {
+        width: 320px;
+        background: #ffffff;
+        border-radius: 28px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        padding: 24px;
+        text-align: center;
+    }
+    h2 {
+        margin-bottom: 12px;
+        color: #2f6df6;
+    }
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin: 6px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 12px;
+        background: #2f6df6;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .icon {
+        font-size: 42px;
+        margin-bottom: 12px;
+    }
+    #text {
+        font-size: 18px;
+        margin-bottom: 20px;
+        color: #333;
+    }
+    .progress {
+        width: 100%;
+        height: 10px;
+        background: #e0e0e0;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+    .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: #2f6df6;
+        transition: width 1s ease;
+    }
+    .hidden {
+        display: none;
+    }
+    .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #555;
+        margin-top: 10px;
+        text-align: left;
+    }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+    <!-- Entry Screen -->
+    <div id="entry">
+        <h2>TimeFence</h2>
+        <input type="text" placeholder="Parent Name">
+        <input type="text" placeholder="Child Name">
+        <input type="number" placeholder="Child Age">
+        <button onclick="goToSettings()">Next</button>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settings" class="hidden">
+        <h2>Parent Settings</h2>
+
+        <div class="section-title">Daily Limit</div>
+        <select>
+            <option>1 Hour</option>
+            <option>2 Hours</option>
+            <option selected>3 Hours</option>
+            <option>4 Hours</option>
+        </select>
+
+        <div class="section-title">Cooldown Time</div>
+        <select>
+            <option>10 Minutes</option>
+            <option selected>15 Minutes</option>
+            <option>30 Minutes</option>
+        </select>
+
+        <div class="section-title">Night Lock</div>
+        <select>
+            <option>Disabled</option>
+            <option selected>10 PM – 6 AM</option>
+            <option>9 PM – 7 AM</option>
+        </select>
+
+        <div class="section-title">Emergency Unlock</div>
+        <select>
+            <option>Disabled</option>
+            <option selected>Parent PIN Required</option>
+        </select>
+
+        <button onclick="startDemo()">Start Monitoring</button>
+    </div>
+
+    <!-- Demo Screen -->
+    <div id="demo" class="hidden">
+        <h2>TimeFence</h2>
+        <div class="icon" id="icon">📱</div>
+        <div id="text">User Opens Mobile</div>
+        <div class="progress">
+            <div class="progress-fill" id="bar"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const stages = [
+        { icon: "🛡️", text: "TimeFence Runs in Background" },
+        { icon: "⏱️", text: "App Usage Timer Starts" },
+        { icon: "⚠️", text: "Daily Limit Reached" },
+        { icon: "🔔", text: "Parent Notification Sent" },
+        { icon: "⏸️", text: "Forced Break Applied" },
+        { icon: "🔒", text: "Apps Locked" },
+        { icon: "⌛", text: "Cooldown In Progress" },
+        { icon: "✅", text: "Access Restored" }
+    ];
+
+    let i = 0;
+    const icon = document.getElementById("icon");
+    const text = document.getElementById("text");
+    const bar = document.getElementById("bar");
+
+    function goToSettings() {
+        document.getElementById("entry").classList.add("hidden");
+        document.getElementById("settings").classList.remove("hidden");
+    }
+
+    function startDemo() {
+        document.getElementById("settings").classList.add("hidden");
+        document.getElementById("demo").classList.remove("hidden");
+
+        setInterval(() => {
+            if (i < stages.length) {
+                icon.textContent = stages[i].icon;
+                text.textContent = stages[i].text;
+                bar.style.width = ((i + 1) / stages.length) * 100 + "%";
+                i++;
+            }
+        }, 1800);
+    }
+</script>
+
+</body>
+</html>
